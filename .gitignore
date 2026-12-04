@@ -1,0 +1,40 @@
+# Dependencies (reinstall with `npm install`)
+node_modules/
+
+# Build output (the real build goes to D:\Apps\UltrawideTube, but ignore local fallbacks too)
+dist/
+out/
+release/
+*.exe
+*.blockmap
+builder-debug.yml
+builder-effective-config.yaml
+
+# Build temp files and caches (see scripts/build.js)
+.build-temp/
+.builder-cache/
+*.tmp
+*.tmp.*
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment / secrets
+.env
+.env.*
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Shortcuts created by scripts/create-shortcut.ps1
+*.lnk

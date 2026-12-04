@@ -1,0 +1,53 @@
+{
+  "name": "ultrawide-tube",
+  "productName": "UltrawideTube",
+  "version": "1.0.0",
+  "description": "Plays YouTube full-screen on a 21:9 ultrawide, with a Cover mode that crops 16:9 video to fill the screen instead of pillarboxing.",
+  "author": "UltrawideTube",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/parse-url.test.js",
+    "icon": "node scripts/make-icon.js",
+    "dist": "npm run icon && node scripts/build.js",
+    "shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/create-shortcut.ps1",
+    "setup": "npm test && npm run dist && npm run shortcut"
+  },
+  "license": "MIT",
+  "build": {
+    "appId": "com.ultrawidetube.app",
+    "productName": "UltrawideTube",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "parse-url.js",
+      "assets/icon.ico"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        "dir",
+        "portable"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "UltrawideTube-Portable-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}
